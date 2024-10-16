@@ -1,0 +1,6 @@
+To Do...
+
+- Color channel filtering (Eliminates Blue and Green)
+- Threshold filter
+- Erosion and Dilatation
+...
