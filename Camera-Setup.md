@@ -47,3 +47,6 @@ Finnaly, at the end of the program, we use:
 picam2.stop()
 ```
 to halt the camera stream. Stopping the stream ensures that resources are released and allows the system to be used for other tasks without interference.
+
+## Refereces
+- [The Picamera2 Library](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf)
