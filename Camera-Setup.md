@@ -1,5 +1,7 @@
 The Raspberry Pi camera, in this case a **Raspberry Pi Camera V2** was set up using the Picamera2 library to capture frames in real-time.
 
+![Raspicam V2](https://github.com/CarlosCraveiro/tracking_a_pendulum/blob/main/images/raspicam.jpg)
+
 ## Initial Setup
 The only library/configuration that I needed to make the camera to work on python in a fresh new Raspberry-pi OS (10/16/2024), with specs:
 
