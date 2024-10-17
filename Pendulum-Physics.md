@@ -56,7 +56,7 @@ To capture the motion more reliably, a common rule of thumb suggests sampling at
 
 $$F_{sample} \approx \frac{5}{\pi}\sqrt{g/L}$$
 
-For $L = 0.7 \, \text{m}$ and $g \approx 10 \, \text{m/s}^2$, the required frame rate is approximately $6 \, \text{Hz}$ or **6 fps**, which is achievable even with relatively low-optimized embedded software.
+For $L = 0.7 \text{m}$ and $g \approx 10 \text{m/s}^2$, the required frame rate is approximately $6 \text{Hz}$ or **6 fps**, which is achievable even with relatively low-optimized embedded software.
 
 ## References
 - [The Physics Hypertextbook - Pendulum](https://physics.info/pendulum/)
