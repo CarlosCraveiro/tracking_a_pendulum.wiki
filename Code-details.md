@@ -153,7 +153,13 @@ while True:
    - The code calculates the amplitude by finding the maximum and minimum positions over recent frames. This difference represents the pendulum's full swing.
    - Peaks are detected based on the threshold to identify full oscillations, which are used to calculate periods.
 
+    ![Plot of the position](https://github.com/CarlosCraveiro/tracking_a_pendulum/blob/main/images/X_over_time.png)
+
+    The amplitude threshold is the line in red.
+
 3. **Estimating Gravity**
    - The gravitational constant `g` is estimated based on the average period of the last 10 oscillations:
+
 $$g = \frac{4 \pi^2 L}{T_{avg}^2}$$
-   where $L$ is the pendulum length (0.7 meters), and `T_avg` is the average period.
+
+Where $L$ is the pendulum length (0.7 meters), and `T_avg` is the average period.
