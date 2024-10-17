@@ -43,6 +43,17 @@ _, thresholded_im = cv2.threshold(gray_im, threshold_value_setting, max_binary_v
 There exist a lot o
 
 ## Erosion followed by Dilatation layer
+The `morph_shape_val` could be: `cv2.MORPH_RECT`, `cv2.MORPH_CROSS` or `cv2.MORPH_ELLIPSE`.
+```
+[[0 0 0 1 0 0 0]
+ [0 1 1 1 1 1 0]
+ [1 1 1 1 1 1 1]
+ [1 1 1 1 1 1 1]
+ [1 1 1 1 1 1 1]
+ [0 1 1 1 1 1 0]
+ [0 0 0 1 0 0 0]]
+```
+
 ```python
 # Apply morphological transformations
 element = cv2.getStructuringElement(morph_shape_val, (2 * kernel_val + 1, 2 * kernel_val + 1), (kernel_val, kernel_val))
@@ -54,3 +65,5 @@ dilated_im = cv2.dilate(eroded_im, element)
 ## References
 - https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html
 - https://docs.opencv.org/3.4/db/df6/tutorial_erosion_dilatation.html
+- https://www.youtube.com/watch?v=9lqH5XLI-V4 (Structuring Elements of Morphological Operations - Dilatation)
+- https://www.youtube.com/watch?v=rP1KZb3llCY&list=PLcQ8H2FtZMugV6cbWfdaIgbkGZjKgOYAx&index=11 (Structuring Elements of Morphological Operations - Erosion)
