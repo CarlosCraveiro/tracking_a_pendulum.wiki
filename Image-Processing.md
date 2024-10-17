@@ -10,7 +10,7 @@ The chosen pipeline for processing the captured frames is simple yet effective, 
 
 Despite its simplicity, this approach achieves strong segmentation of the target object.
 
-[Screen-capture of the final segmentation]
+![Screenshot of the final result](https://github.com/CarlosCraveiro/tracking_a_pendulum/blob/main/images/screenshot.png)
 
 ## Color Filtering
 
@@ -22,10 +22,6 @@ filtered_im[:, :, 0] = np.clip(filtered_im[:, :, 0] * blue_filter, 0, 255)
 filtered_im[:, :, 1] = np.clip(filtered_im[:, :, 1] * green_filter, 0, 255)
 filtered_im[:, :, 2] = np.clip(filtered_im[:, :, 2] * red_filter, 0, 255)
 ```
-
-[Image of a pokeball]
-
-[Image of a pokeball - red filter]
 
 ## Threshold Filtering
 
@@ -72,10 +68,6 @@ Example with `cv2.MORPH_ELLIPSE` and `kernel_val` = `3`:
  [0 1 1 1 1 1 0]
  [0 0 0 1 0 0 0]]
 ```
-
-Here’s the result of this processing:
-
-[Image of the final processed frame]
 
 ## References
 - [OpenCV Thresholding Tutorial](https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html)
