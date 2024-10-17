@@ -62,7 +62,7 @@ dilated_im = cv2.dilate(eroded_im, element)
 ```
 The `morph_shape_val` for `cv2.getStructuringElement` can be `cv2.MORPH_RECT`, `cv2.MORPH_CROSS`, or `cv2.MORPH_ELLIPSE`. Here, `cv2.MORPH_ELLIPSE` was selected for its effectiveness after testing.
 
-Example with `cv2.MORPH_ELLIPSE` and `kernel_val` = 3:
+Example with `cv2.MORPH_ELLIPSE` and `kernel_val` = `3`:
 ```
 [[0 0 0 1 0 0 0]
  [0 1 1 1 1 1 0]
