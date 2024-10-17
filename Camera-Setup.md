@@ -46,4 +46,4 @@ Finnaly, at the end of the program, we use:
 ```python
 picam2.stop()
 ```
-To halt the camera stream. Stopping the stream ensures that resources are released and allows the system to be used for other tasks without interference.
+to halt the camera stream. Stopping the stream ensures that resources are released and allows the system to be used for other tasks without interference.
