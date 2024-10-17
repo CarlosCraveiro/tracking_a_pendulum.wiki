@@ -22,7 +22,6 @@ filtered_im[:, :, 0] = np.clip(filtered_im[:, :, 0] * blue_filter, 0, 255)
 filtered_im[:, :, 1] = np.clip(filtered_im[:, :, 1] * green_filter, 0, 255)
 filtered_im[:, :, 2] = np.clip(filtered_im[:, :, 2] * red_filter, 0, 255)
 ```
-About our particular case, since the chosen pendulum was a pokeball (sphere with a white and red hemispheres) the red channel is basically the only channel that we want, because in theory with red we preserve the information of both hemispheres getting rid of a lot of background information that at first could be messing up the contrast.
 
 [Image of a pokeball]
 
