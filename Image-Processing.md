@@ -34,10 +34,22 @@ The next step on our pipeline is **Thresholding**!
 
 This is one of the simplest segmentation methods that exists. The technique consists on the separation based on the variation of intensity between the object pixels and the background pixels. To differentiate the pixels we compare each pixel intensity value with respect to a threshold.
 Once we have separated properly the important pixels, we set them with a determined value to identify them (white in our case) and other value to the rest (black). 
+```python
+# Convert to grayscale and apply threshold
+gray_im = cv2.cvtColor(filtered_im, cv2.COLOR_BGR2GRAY)
 
+_, thresholded_im = cv2.threshold(gray_im, threshold_value_setting, max_binary_value, threshold_type_value)
+```
 There exist a lot o
 
 ## Erosion followed by Dilatation layer
+```python
+# Apply morphological transformations
+element = cv2.getStructuringElement(morph_shape_val, (2 * kernel_val + 1, 2 * kernel_val + 1), (kernel_val, kernel_val))
+
+eroded_im = cv2.erode(thresholded_im, element)
+dilated_im = cv2.dilate(eroded_im, element)
+```
 ...
 ## References
 - https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html
