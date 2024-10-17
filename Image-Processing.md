@@ -1,22 +1,22 @@
 ## Overview
-The pipeline chosen to process the captured frames is simple and consists on the following layers:
+The chosen pipeline for processing the captured frames is simple yet effective, consisting of the following layers:
 
-- Color filtering layer:
-> in order to remove the green and blue channels from the image. 
-- Threshold filtering layer:
-> to segment the interested object from the image,
-- Erosion followed by Dilatation layer:
-> to remove residual noise from the previous layers.
+- **Color Filtering**:
+> Removes green and blue channels to isolate the red component.
+- **Thresholding**:
+> Segments the object of interest.
+- **Morphological Filtering**:
+> Applies erosion followed by dilation to remove residual noise.
 
-However, despite being simple, the chosen approach proved to be quite effective. Resulting in good segmentation of the object of interest.
+Despite its simplicity, this approach achieves strong segmentation of the target object.
 
 [Screen-capture of the final segmentation]
 
-## Color filtering layer 
+## Color Filtering
 
-Color filtering or color segmentation is a technique to selectively enhance or suppress the intensity of specific color channels within an image.
+Color filtering is a technique used to selectively enhance or suppress specific color channels in an image. In this pipeline, the RGB color space is employed to emphasize the red channel and reduce background noise, thereby increasing contrast between the object of interest (the pendulum) and the background.
 
-In this case, using the BGR (or RGB) color space, an additive color space since the three channels add up to color the final image, the aim was to try an initial segmentation getting rid as much as it was possible of background information, increasing the contrast between the object of interest, our pendulum, and the background, to make the next layer (thresholding layer) more effective.
+Since the pendulum is represented by a Pokéball (a sphere with red and white hemispheres), isolating the red channel effectively enhances the object and diminishes background interference.
 ```python
 filtered_im[:, :, 0] = np.clip(filtered_im[:, :, 0] * blue_filter, 0, 255)
 filtered_im[:, :, 1] = np.clip(filtered_im[:, :, 1] * green_filter, 0, 255)
@@ -28,22 +28,42 @@ About our particular case, since the chosen pendulum was a pokeball (sphere with
 
 [Image of a pokeball - red filter]
 
-## Threshold filtering layer
+## Threshold Filtering
 
 The next step on our pipeline is **Thresholding**!
 
-This is one of the simplest segmentation methods that exists. The technique consists on the separation based on the variation of intensity between the object pixels and the background pixels. To differentiate the pixels we compare each pixel intensity value with respect to a threshold.
-Once we have separated properly the important pixels, we set them with a determined value to identify them (white in our case) and other value to the rest (black). 
+This is one of the simplest segmentation techniques. It separates the object based on intensity differences, basically turning pixels above a certain threshold white and all others black.
+
 ```python
 # Convert to grayscale and apply threshold
 gray_im = cv2.cvtColor(filtered_im, cv2.COLOR_BGR2GRAY)
 
 _, thresholded_im = cv2.threshold(gray_im, threshold_value_setting, max_binary_value, threshold_type_value)
 ```
-There exist a lot o
 
-## Erosion followed by Dilatation layer
-The `morph_shape_val` could be: `cv2.MORPH_RECT`, `cv2.MORPH_CROSS` or `cv2.MORPH_ELLIPSE`.
+OpenCV provides various thresholding methods (e.g., Binary, Inverted, Truncate). We chose **Binary Thresholding**, where pixels in `gray_im` above `threshold_value_setting` are set to `255`, and others to `0`. While effective, residual grainy noise is often present after thresholding, which we handle with **erosion** and **dilation**.
+
+## Erosion Followed by Dilation (Opening)
+
+Erosion and dilation are complementary morphological operations that operate on binary images. Erosion removes pixels on object boundaries, while dilation adds pixels to these boundaries. When combined (erosion followed by dilation), they form an opening operation, which is useful for removing noise smaller than the structuring element.
+
+The opening operation is defined as:
+
+$$ A∘B=(A⊖B)⊕B $$
+
+where **A** is the input image, and **B** is the structuring element. This operation removes noise artifacts while preserving the main object's shape.
+
+The code below performs opening:
+```python
+# Apply morphological transformations
+element = cv2.getStructuringElement(morph_shape_val, (2 * kernel_val + 1, 2 * kernel_val + 1), (kernel_val, kernel_val))
+
+eroded_im = cv2.erode(thresholded_im, element)
+dilated_im = cv2.dilate(eroded_im, element)
+```
+The `morph_shape_val` for `cv2.getStructuringElement` can be `cv2.MORPH_RECT`, `cv2.MORPH_CROSS`, or `cv2.MORPH_ELLIPSE`. Here, `cv2.MORPH_ELLIPSE` was selected for its effectiveness after testing.
+
+Example with `cv2.MORPH_ELLIPSE` and `kernel_val` = 3:
 ```
 [[0 0 0 1 0 0 0]
  [0 1 1 1 1 1 0]
@@ -54,16 +74,12 @@ The `morph_shape_val` could be: `cv2.MORPH_RECT`, `cv2.MORPH_CROSS` or `cv2.MORP
  [0 0 0 1 0 0 0]]
 ```
 
-```python
-# Apply morphological transformations
-element = cv2.getStructuringElement(morph_shape_val, (2 * kernel_val + 1, 2 * kernel_val + 1), (kernel_val, kernel_val))
+Here’s the result of this processing:
 
-eroded_im = cv2.erode(thresholded_im, element)
-dilated_im = cv2.dilate(eroded_im, element)
-```
-...
+[Image of the final processed frame]
+
 ## References
-- https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html
-- https://docs.opencv.org/3.4/db/df6/tutorial_erosion_dilatation.html
-- https://www.youtube.com/watch?v=9lqH5XLI-V4 (Structuring Elements of Morphological Operations - Dilatation)
-- https://www.youtube.com/watch?v=rP1KZb3llCY&list=PLcQ8H2FtZMugV6cbWfdaIgbkGZjKgOYAx&index=11 (Structuring Elements of Morphological Operations - Erosion)
+- [OpenCV Thresholding Tutorial](https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html)
+- [OpenCV Erosion and Dilation Tutorial](https://docs.opencv.org/3.4/db/df6/tutorial_erosion_dilatation.html)
+- [YouTube: Structuring Elements - Dilation](https://www.youtube.com/watch?v=9lqH5XLI-V4)
+- [YouTube: Structuring Elements - Erosion](https://www.youtube.com/watch?v=rP1KZb3llCY&list=PLcQ8H2FtZMugV6cbWfdaIgbkGZjKgOYAx&index=11) 
